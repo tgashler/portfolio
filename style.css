@@ -1,0 +1,118 @@
+@font-face {
+    font-family: "arimo";
+    font-weight: 400 700;
+    src: url(assets/arimo/Arimo-VariableFont_wght.ttf) format("truetype");
+}
+
+* {
+    font-family: "arimo", sans-serif;
+    font-weight: 400;
+    font-size: 1rem;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+.logo-wrapper {
+    padding: 1rem;
+    border-bottom: 1px black solid;
+}
+
+.section-wrapper {
+    padding: 1rem;
+    border-bottom: 1px black solid;
+}
+
+.contact-wrapper {
+
+    padding: 1rem;
+    border-bottom: 1px black solid;
+}
+
+.nav {
+    border-right: 1px black solid;
+}
+
+.nav-options {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+}
+
+nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: black;
+    text-decoration: none;
+}
+
+nav a::before {
+    content: "";
+    width: 0.25em;
+    height: 0.25em;
+    border: 1px black solid;
+}
+
+.page-wrapper {
+    display: flex;
+}
+
+.logo-wrapper {
+    display: flex;
+    align-items: flex-end;
+}
+
+.logo-text {
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1;
+    letter-spacing: -0.03rem;
+    margin-left: .5rem;
+}
+
+.card-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    height: 100dvh;
+    align-items: stretch;
+}
+
+.card {
+    flex: 1;
+    min-width: 500px;
+    border-right: 1px black solid;
+    border-bottom: 1px black solid;
+    ;
+}
+
+.nav {
+    position: relative;
+}
+
+.nav-options a {
+    align-self: flex-start;
+    /* hover area fits the text */
+}
+
+.clip {
+    display: inline-block;
+    overflow: hidden;
+    line-height: 1.15;
+}
+
+.roll {
+    display: inline-block;
+    text-shadow: 0 1.15em currentColor;
+    transition: transform 0.3s ease;
+}
+
+nav a:hover .roll,
+nav a:focus-visible .roll {
+    transform: translateY(-1.15em);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    nav a .roll {
+        animation: none !important;
+    }
+}

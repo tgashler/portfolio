@@ -1,1 +1,2 @@
 # portfolio
+This version of my portfolio i'm going to focus on simplicity and straightforward presentation. I want little animations to populate the website so it's interesting in the details, but as a whole, it should tell the story of my best artwork the past couple years, and who I am as a designer.
