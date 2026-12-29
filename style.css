@@ -23,13 +23,15 @@
 }
 
 .contact-wrapper {
-
     padding: 1rem;
-    border-bottom: 1px black solid;
 }
 
 .nav {
     border-right: 1px black solid;
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
 }
 
 .nav-options {
@@ -44,6 +46,8 @@ nav a {
     gap: 0.5rem;
     color: black;
     text-decoration: none;
+    padding: 4px;
+    margin: -4px;
 }
 
 nav a::before {
@@ -51,6 +55,17 @@ nav a::before {
     width: 0.25em;
     height: 0.25em;
     border: 1px black solid;
+}
+
+nav a:hover::before,
+nav a:focus-visible::before {
+    background: grey;
+    border-color: grey;
+}
+
+
+nav a.social::before {
+    display: none;
 }
 
 .page-wrapper {
@@ -67,7 +82,43 @@ nav a::before {
     font-size: 1.5rem;
     line-height: 1;
     letter-spacing: -0.03rem;
-    margin-left: .5rem;
+    padding: 4px;
+    margin: -4px -4px -4px calc(.5rem - 4px);
+    cursor: pointer;
+    width: fit-content;
+}
+
+.logo-text span {
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+.logo-text .letter {
+    display: inline-block;
+    text-align: center;
+    transition: font-weight 0.2s ease;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.social-wrapper {
+    margin-top: auto;
+    display: flex;
+    gap: .5rem;
+    padding: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logo-text .letter {
+        transition: none;
+    }
 }
 
 .card-wrapper {
@@ -83,10 +134,6 @@ nav a::before {
     border-right: 1px black solid;
     border-bottom: 1px black solid;
     ;
-}
-
-.nav {
-    position: relative;
 }
 
 .nav-options a {
@@ -115,4 +162,26 @@ nav a:focus-visible .roll {
     nav a .roll {
         animation: none !important;
     }
+}
+
+nav a.social img {
+    display: block;
+}
+
+nav a.social:hover img,
+nav a.social:focus-visible img {
+    animation: hop 0.35s ease;
+}
+
+@keyframes hop {
+    50% { transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    nav a.social img { animation: none !important; }
+}
+
+nav a[aria-current="page"]::before {
+    background: black;
+    border-color: black;
 }
