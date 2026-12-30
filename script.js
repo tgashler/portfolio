@@ -1,5 +1,4 @@
 const logo = document.querySelector('.logo-text');
-
 const letters = ['Talia', 'Gashler']
     .map(word => [...word]
         .map(char => `<span class="letter">${char}</span>`)
@@ -39,3 +38,25 @@ window.addEventListener('load', async () => {
     const widths = [...chars].map(c => c.getBoundingClientRect().width);
     chars.forEach((c, i) => c.style.width = `${widths[i]}px`);
 });
+
+
+//plays logo video only once
+const video = document.querySelector('.logo-wrapper video');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let seen = false;
+try {
+    seen = sessionStorage.getItem('logoPlayed') === 'true';
+    sessionStorage.setItem('logoPlayed', 'true');
+} catch { }
+
+const showLastFrame = () => {
+    video.currentTime = video.duration;
+};
+
+if (seen || reduceMotion) {
+    if (video.readyState >= 1) showLastFrame();
+    else video.addEventListener('loadedmetadata', showLastFrame, { once: true });
+} else {
+    video.play().catch(() => { });
+}

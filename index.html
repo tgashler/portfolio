@@ -4,21 +4,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Talia Gashler's Portfolio</title>
+    <title>Talia Gashler | Graphic Design</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/arimo/Arimo-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <div class="page-wrapper">
         <nav class="nav">
             <div class="logo-wrapper">
-                <video autoplay muted playsinline src="assets/converted-logo-anim-cropped.webm" height="50px"></video>
-                <h1 class="logo-text">Talia<br> Gashler</h1>
+                <video muted playsinline preload="auto" src="assets/logo-anim.webm" width="40" height="50"></video>
+                <a class="home" href="index.html"><p class="logo-text">Talia<br> Gashler</p></a>
             </div>
             <div class="section-wrapper">
                 <div class="nav-options">
-                    <a href="graphic-design.html" aria-current="page"><span class="clip"><span class="roll">Graphic Design</span></span></a>
+                    <a href="index.html" aria-current="page"><span class="clip"><span class="roll">Graphic Design</span></span></a>
                     <a href="photography.html"><span class="clip"><span class="roll">Photography</span></span></a>
                     <a href="modeling.html"><span class="clip"><span class="roll">3D Modeling</span></span></a>
                 </div>
@@ -40,20 +43,24 @@
                 </a>
             </div>
         </nav>
-        <div class="card-wrapper">
-            <a class="card">
-                <p>Miracle of America Museum</p>
+        <main class="card-wrapper" id="main" tabindex="-1">
+            <h1 class="sr-only">Graphic Design</h1>
+            <a class="card" href="miracle-of-america-museum.html">
+                <h2>Miracle of America Museum</h2>
             </a>
-            <a class="card">
-                <p>Optimal Control Systems</p>
+            <a class="card" href="optimal-control-systems.html">
+                <img src="assets/cover-optimal.jpg" alt="">
+                <h2>Optimal Control Systems</h2>
             </a>
-            <a class="card">
-                <p>Food waste advocacy</p>
+            <a class="card" href="food-waste-advocacy.html">
+                <img src="assets/cover-food.jpg" alt="">
+                <h2>Food waste advocacy</h2>
             </a>
-            <a class="card">
-                <p>University of Arkansas</p>
+            <a class="card" href="ode-to-the-chair.html">
+                <img src="assets/cover-ode.jpg" alt="">
+                <h2>Ode To The Chair</h2>
             </a>
-        </div>
+        </main>
     </div>
 </body>
 

@@ -12,6 +12,18 @@
     margin: 0;
 }
 
+p {
+    line-height: 1.4;
+}
+
+h2 {
+    font-size: 2.5rem;
+    font-weight: 500;
+    letter-spacing: -0.06rem;
+    color: rgb(64, 0, 255);
+
+}
+
 .logo-wrapper {
     padding: 1rem;
     border-bottom: 1px black solid;
@@ -19,11 +31,13 @@
 
 .section-wrapper {
     padding: 1rem;
+    padding-left: 1.25rem;
     border-bottom: 1px black solid;
 }
 
 .contact-wrapper {
     padding: 1rem;
+        padding-left: 1.25rem;
 }
 
 .nav {
@@ -32,6 +46,7 @@
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
+    width: 11rem;
 }
 
 .nav-options {
@@ -65,6 +80,10 @@ nav a:focus-visible::before {
 
 
 nav a.social::before {
+    display: none;
+}
+
+nav a.home::before {
     display: none;
 }
 
@@ -133,12 +152,36 @@ nav a.social::before {
     min-width: 500px;
     border-right: 1px black solid;
     border-bottom: 1px black solid;
-    ;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+
+}
+
+.card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card h2 {
+    position: relative;
+    margin: -1rem;
+    padding: 1rem;
+    background: rgb(255 255 255 / 0.75);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+
 }
 
 .nav-options a {
     align-self: flex-start;
-    /* hover area fits the text */
 }
 
 .clip {
@@ -174,14 +217,102 @@ nav a.social:focus-visible img {
 }
 
 @keyframes hop {
-    50% { transform: translateY(-4px); }
+    50% {
+        transform: translateY(-4px);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    nav a.social img { animation: none !important; }
+    nav a.social img {
+        animation: none !important;
+    }
 }
 
 nav a[aria-current="page"]::before {
     background: black;
     border-color: black;
+}
+
+@media (hover: hover) {
+    .card h2 {
+        transform: translateY(calc(100% + 1rem));
+    }
+
+    .card:hover h2,
+    .card:focus-visible h2 {
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .card h2 {
+        transition: transform 0.3s ease;
+    }
+}
+
+.skip-link {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 10;
+    padding: 0.5rem;
+    background: white;
+    color: black;
+    border: 1px black solid;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+.grid-wrapper {
+    flex: 1;
+    display: flex;
+    height: 100dvh;
+    align-items: stretch;
+    flex-direction: column;
+}
+
+.grid-wrapper div {
+    flex: 1;
+    border-right: 1px black solid;
+    border-bottom: 1px black solid;
+}
+
+.row {
+    display: flex;
+    border: none !important;
+}
+
+.row-one,
+.row-three {
+    max-height: 195.2px;
+    min-height: 195.2px;
+}
+
+.column-one {
+    padding: 1rem;
+    display: flex;
+    justify-content: flex-end;
+    flex-direction: column;
+}
+
+.row-two .column-one {
+    justify-content: flex-start;
+}
+
+.column-three {
+    max-width: 11rem;
+    min-width: 11rem;
+}
+
+.column-two {
+    max-width: 22rem;
+}
+
+.column-two img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
